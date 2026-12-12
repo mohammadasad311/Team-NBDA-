@@ -1,0 +1,20 @@
+{
+  "name": "Team NBDA - Naldanga Blood Donors Association",
+  "short_name": "Team NBDA",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#1a0505",
+  "theme_color": "#e63946",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

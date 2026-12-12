@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team NBDA - Naldanga Blood Donors Association</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- টপ হেডার -->
+    <header class="app-header">
+        <div class="brand">
+            <img src="logo.png" alt="NBDA Logo" class="logo">
+            <div>
+                <h1 id="app-title">TEAM NBDA</h1>
+                <p id="welcome-msg">আসসালামু আলাইকুম, ভলান্টিয়ার!</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button onclick="toggleLanguage()" class="pill-btn" id="lang-btn">EN/বাং</button>
+            <button onclick="toggleTheme()" class="icon-btn" id="theme-btn"><i class="fas fa-sun"></i></button>
+            <button onclick="openModal('notice-modal')" class="icon-btn notif-btn">
+                <i class="fas fa-bell"></i><span class="badge">3</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- মূল কন্টেন্ট -->
+    <main class="container">
+        
+        <!-- ১. ক্যালেন্ডার ও নামাজের সময় -->
+        <section class="card glass">
+            <div class="card-title"><i class="fas fa-calendar-alt"></i> <span data-bn="ক্যালেন্ডার ও নামাজের সময়" data-en="Calendar & Prayer Times">ক্যালেন্ডার ও নামাজের সময়</span></div>
+            <div class="date-row" id="multi-calendar">লোড হচ্ছে...</div>
+            <div class="prayer-row" id="prayer-times">ফজর ৫:১৫ • যোহর ১২:০৫ • আসর ৩:৪৫ • মাগরিব ৫:২০ • এশা ৬:৪৫</div>
+        </section>
+
+        <!-- ২. লাইভ ট্রেন ট্র্যাকার -->
+        <section class="card glass">
+            <div class="card-header-flex">
+                <div class="card-title"><i class="fas fa-train"></i> <span data-bn="লাইভ ট্রেন ট্র্যাকার" data-en="Live Train Tracker">লাইভ ট্রেন ট্র্যাকার</span></div>
+                <button class="mini-btn" onclick="openTrainTracker()">লাইভ ম্যাপ</button>
+            </div>
+            <p class="sub-text">নলডাঙ্গা ➔ ঢাকা / সান্তাহার রুট</p>
+            <div class="train-status">
+                <span><strong>তিস্তা / দ্রুতযান:</strong> স্টেশন স্ট্যাটাস চেক করুন</span>
+            </div>
+        </section>
+
+        <!-- ৩. জরুরি মিটিং ও ইভেন্ট RSVP -->
+        <section class="card glass alert-card">
+            <div class="card-title"><i class="fas fa-bullhorn"></i> জরুরি মিটিং: বার্ষিক রক্তদান ক্যাম্প</div>
+            <p class="sub-text">আজ রাত ৮:০০ টা | নলডাঙ্গা অফিস</p>
+            <div class="rsvp-group">
+                <button class="rsvp-btn yes" onclick="voteRSVP('আসব')">✓ আসব</button>
+                <button class="rsvp-btn no" onclick="voteRSVP('পারব না')">✕ পারব না</button>
+                <button class="rsvp-btn maybe" onclick="voteRSVP('অনিশ্চিত')">? অনিশ্চিত</button>
+            </div>
+            <small id="rsvp-count">৭৪ জন কনফার্ম করেছেন</small>
+        </section>
+
+        <!-- ৪. রক্তের গ্রুপ ও কুইক সার্চ -->
+        <section class="card glass">
+            <div class="card-title"><i class="fas fa-tint"></i> রক্তের গ্রুপ ও কুইক সার্চ</div>
+            <div class="blood-grid">
+                <button class="blood-chip" onclick="filterBlood('A+')">A+ <span>(১২)</span></button>
+                <button class="blood-chip" onclick="filterBlood('B+')">B+ <span>(১৮)</span></button>
+                <button class="blood-chip" onclick="filterBlood('O+')">O+ <span>(৩৪)</span></button>
+                <button class="blood-chip" onclick="filterBlood('AB+')">AB+ <span>(১২)</span></button>
+                <button class="blood-chip" onclick="filterBlood('A-')">A- <span>(২)</span></button>
+                <button class="blood-chip" onclick="filterBlood('B-')">B- <span>(৪)</span></button>
+                <button class="blood-chip" onclick="filterBlood('O-')">O- <span>(৫)</span></button>
+                <button class="blood-chip" onclick="filterBlood('AB-')">AB- <span>(১)</span></button>
+            </div>
+            <input type="text" id="search-input" onkeyup="searchDonor()" placeholder="রক্তের গ্রুপ বা এলাকা লিখে খুঁজুন...">
+        </section>
+
+        <!-- ৫. ডোনার ও ভলান্টিয়ার তালিকা -->
+        <section class="card glass">
+            <div class="card-title"><i class="fas fa-users"></i> ভলান্টিয়ার ও ডোনার তালিকা</div>
+            <div id="donor-list">
+                <!-- JavaScript থেকে অটোমেটিক ডোনার কার্ড আসবে -->
+            </div>
+        </section>
+
+        <!-- ৬. হাসপাতাল ও অ্যাম্বুলেন্স -->
+        <section class="card glass">
+            <div class="card-title"><i class="fas fa-hospital"></i> হাসপাতাল ও জরুরি অ্যাম্বুলেন্স</div>
+            <div class="list-item">
+                <div>
+                    <strong>নলডাঙ্গা উপজেলা স্বাস্থ্য কমপ্লেক্স</strong>
+                    <p class="sub-text">জরুরি বিভাগ ও রক্তদান বুথ</p>
+                </div>
+                <a href="tel:01700000000" class="call-btn"><i class="fas fa-phone"></i> কল</a>
+            </div>
+            <div class="list-item">
+                <div>
+                    <strong>জরুরি অ্যাম্বুলেন্স সার্ভিস</strong>
+                    <p class="sub-text">২৪ ঘণ্টা সার্ভিস (নলডাঙ্গা)</p>
+                </div>
+                <a href="tel:01700000000" class="call-btn"><i class="fas fa-ambulance"></i> কল</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- বটম নেভিগেশন বার -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active"><i class="fas fa-home"></i><span>হোম</span></a>
+        <a href="#donor-list" class="nav-item"><i class="fas fa-hand-holding-heart"></i><span>ডোনার</span></a>
+        <a href="#" onclick="openTrainTracker()" class="nav-item"><i class="fas fa-train"></i><span>ট্রেন</span></a>
+        <a href="#" class="nav-item"><i class="fas fa-hospital-alt"></i><span>হাসপাতাল</span></a>
+        <a href="#" class="nav-item"><i class="fas fa-info-circle"></i><span>নিয়মাবলি</span></a>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
